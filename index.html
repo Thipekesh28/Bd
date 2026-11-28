@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A birthday surprise</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#503848,#201520 70%);color:#fff2dc;font:17px/1.5 system-ui;padding:24px}main{width:min(100%,700px);text-align:center;border:1px solid #b99a70;padding:clamp(24px,6vw,64px);background:#281e28;box-shadow:0 20px 60px #10091066}h1,h2{font:normal clamp(35px,7vw,64px)/1.05 Georgia;margin:18px 0;color:#ffe0a6}small{letter-spacing:.15em}form{max-width:340px;margin:28px auto 0;text-align:left}label,input{display:block;width:100%}input,button{font:inherit;border-radius:5px;padding:12px}input{margin:5px 0 17px;background:#fff9ed;border:1px solid #baab9c;color:#231620}button{cursor:pointer;background:#f2d098;color:#281d28;border:0;font-weight:650}form button{width:100%}img{display:block;max-width:100%;margin:20px auto}#gift img{width:min(100%,360px)}[hidden]{display:none}
+</style><main>
+<section id="entry"><small>29 NOVEMBER 2026</small><h1>A birthday surprise</h1><p>Enter your name and date of birth to open your card.</p><form id="unlock"><label>Your first name<input name="recipient" autocomplete="given-name" required></label><label>Date of birth<input name="birth" type="date" autocomplete="bday" required></label><button>Open my card</button><p id="message" role="status"></p></form></section>
+<section hidden id="wish"><small>29 NOVEMBER 2026</small><h2 tabindex="-1">Happy 38th birthday, Hamsaniya!</h2><p>Congratulations on turning 38! May this year bring you more of the people, places and little moments that make you smile.</p><button id="reveal">Open my gift ✦</button></section>
+<section hidden id="gift"><h2 tabindex="-1">A little something for you</h2><img src="card.png" alt="Hamsaniya’s black and gold 38th birthday card"><p>Your Armani Exchange gift has been ordered and should be with you soon. Happy birthday, Hamsaniya!</p><details><summary>See your gift confirmation</summary><img src="gift.jpg" alt="Armani Exchange order confirmation addressed to Hamsaniya"></details></section>
+</main><script>
+const entry=document.querySelector('#entry'),wish=document.querySelector('#wish'),gift=document.querySelector('#gift');
+document.querySelector('#unlock').addEventListener('submit',event=>{
+ event.preventDefault();
+ const data=new FormData(event.currentTarget);
+ if(data.get('recipient').trim().toLowerCase()!=='hamsaniya'||data.get('birth')!=='1988-11-29'){
+ document.querySelector('#message').textContent='Please check your first name and date of birth and try again.';return;
+ }
+ entry.hidden=true;wish.hidden=false;wish.querySelector('h2').focus();
+});
+document.querySelector('#reveal').onclick=()=>{wish.hidden=true;gift.hidden=false;gift.querySelector('h2').focus()};
+</script></html>
